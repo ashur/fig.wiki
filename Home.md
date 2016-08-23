@@ -6,7 +6,14 @@ Guides and support documentation for creating and deploying Fig profiles.
 
 * [[Getting Started|getting-started]]
 * [[Profiles|profiles]]
+  * [[Creating|profiles#creating-profiles]]
+  * [[Updating|profiles#updating-profiles]]
+  * [[Defining Assets|profiles#defining-profile-assets]]
+  * [[Deploying|profiles#deploying-profiles]]
 * [[Actions|actions]]
+  * [[command|actions#command]]
+  * [[defaults|actions#defaults]]
+  * [[file|actions#file]]
 * [[Credits|credits]]
 
 ![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
