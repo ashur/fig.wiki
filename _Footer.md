@@ -1,1 +1,0 @@
-![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki-footer.png)
