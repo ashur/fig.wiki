@@ -204,3 +204,5 @@ Delete a file or folder.
 FILE: delete | application support *********************************************
 OK
 ```
+
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
