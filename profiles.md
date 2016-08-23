@@ -152,3 +152,5 @@ However! You could fiddle with Newton's settings, do some testing, maybe registe
 ## Related
 
 For more information on profile actions and their parameters, see [[Actions||actions]].
+
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
