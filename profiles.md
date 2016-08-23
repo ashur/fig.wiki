@@ -5,7 +5,7 @@ Fig's primary focus is on helping you quickly create, update or delete:
 * Configuration files
 * macOS defaults
 
-A **profile** is single file that defines a series of [[actions||actions]] executed during deployment, and any assets used by those actions.
+A **profile** is single file that defines a series of [[actions|actions]] executed during deployment, and any assets used by those actions.
 
 ## Creating Profiles
 
@@ -57,7 +57,7 @@ $ export EDITOR=nano
 $ fig edit newton/demo
 ```
 
-From here, you can start adding your own custom actions. You'll want to check out the more extensive [[list of actions and their parameters||actions]], but let's talk about two you're likely to use often.
+From here, you can start adding your own custom actions. You'll want to check out the more extensive [[list of actions and their parameters|actions]], but let's talk about two you're likely to use often.
 
 ## Defining Profile Assets
 
@@ -151,6 +151,6 @@ However! You could fiddle with Newton's settings, do some testing, maybe registe
 
 ## Related
 
-For more information on profile actions and their parameters, see [[Actions||actions]].
+For more information on profile actions and their parameters, see [[Actions|actions]].
 
 ![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
