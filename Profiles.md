@@ -1,5 +1,3 @@
-# Profiles
-
 Fig's primary focus is on helping you quickly create, update or delete:
 
 * Configuration files
