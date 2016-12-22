@@ -1,5 +1,3 @@
-# Actions
-
 A [[profile|profiles]] is defined using a YAML-based configuration file containing a series of **actions**. Supported actions are:
 
 | Action				| Description											|
