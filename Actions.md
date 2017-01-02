@@ -128,9 +128,11 @@ OK
 
 Create, replace or delete files.
 
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| name			| Yes			| ex., `preferences`			|
+| Argument		| Required		| Values							|
+| :--			| :-:			| :--								|
+| name			| Yes			| ex., `Hello, world.`				|
+| action		| Yes			| `create`, `replace`, or `delete`	|
+| path			| Yes			| ex., `~/Desktop/hello.txt`		|
 
 ### create
 
@@ -138,14 +140,14 @@ Create a new file, either empty or with contents.
 
 | Argument		| Required		| Values						|
 | :--			| :-:			| :--							|
-| create		| Yes			| ex., `~/Desktop/hello.txt`	|
 | contents		| No			| ex., `Hello, world.`			|
 
 **Example Action**:
 ```
-- name: hello world
+- name: Hello, world.
   file:
-      create: ~/Desktop/hello.txt
+      action: create
+      path: ~/Desktop/hello.txt
       contents: Hello, world.
 ```
 
@@ -159,10 +161,10 @@ OK
 
 Replace a file or folder.
 
-| Argument		| Required		| Values												|
-| :--			| :-:			| :--													|
-| replace		| Yes			| ex., `~/Library/Preferences/com.example.Newton.plist`	|
-| source		| Yes			| ex., `com.example.Newton.plist`						|
+| Argument		| Required		| Values							|
+| :--			| :-:			| :--								|
+| source		| Yes			| ex., `com.example.Newton.plist`	|
+
 
 File replacement is another common action: this is how you deploy assets.
 
@@ -170,13 +172,14 @@ File replacement is another common action: this is how you deploy assets.
 ```
 - name: preferences
   file:
-      replace: ~/Library/Preferences/com.example.Newton.plist
+      action: replace
+      path: ~/Library/Preferences/com.example.Newton.plist
       source: com.example.Newton.plist
 ```
 
 **Action Output**:
 ```
-FILE: create | hello world *****************************************************
+FILE: replace | preferences *****************************************************
 OK
 ```
 
@@ -186,15 +189,12 @@ OK
 
 Delete a file or folder.
 
-| Argument		| Required		| Values										|
-| :--			| :-:			| :--											|
-| delete		| Yes			| ex., `~/Library/Application Support/Newton`	|
-
 **Example Action**:
 ```
 - name: application support
   file:
-      delete: ~/Library/Application Support/Newton
+      action: delete
+      path: ~/Library/Application Support/Newton
 ```
 
 **Action Output**:
