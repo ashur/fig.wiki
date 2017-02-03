@@ -94,7 +94,7 @@ Let's assume **Newton.app** is already manually configured in the state we want 
 
 ### Taking a Snapshot
 
-Back on the command line, let's take a peek at our **newtwon/demo** assets folder:
+Back on the command line, let's take a peek at our **newton/demo** assets folder:
 
 ```
 $ ls ~/.fig/newton/assets/demo
