@@ -2,8 +2,9 @@
 
 Fig requires PHP 5.4 or greater
 
-## Homebrew
+## Installation
 
+### Homebrew
 If you have [Homebrew](https://brew.sh) installed, installing Fig is a snap:
 
 ~~~
@@ -18,7 +19,7 @@ $ brew upgrade fig
 ~~~
 
 
-## Git
+### Git
 
 If you don't have Homebrew installed, you can install Fig using Git. Clone the Fig repository to a local directory. For example, `~/tools`:
 
