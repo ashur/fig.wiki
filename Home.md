@@ -5,6 +5,7 @@ Guides and support documentation for creating and deploying Fig profiles.
 ## Table of Contents ##
 
 * [[Getting Started|getting-started]]
+  * [[Requirements|getting-started#requirements]]
   * [[Installation|getting-started#installation]]
 * [[Profiles|profiles]]
   * [[Creating|profiles#creating-profiles]]
