@@ -2,9 +2,25 @@
 
 Fig requires PHP 5.4 or greater
 
-## Steps
+## Homebrew
 
-Clone the Fig repository to a local directory. For example, `~/tools`:
+If you have [Homebrew](https://brew.sh) installed, installing Fig is a snap:
+
+~~~
+$ brew tap ashur/fig
+$ brew install fig
+~~~
+
+That's it! Installing future updates is also a cinch:
+
+~~~
+$ brew upgrade fig
+~~~
+
+
+## Git
+
+If you don't have Homebrew installed, you can install Fig using Git. Clone the Fig repository to a local directory. For example, `~/tools`:
 
 ```
 $ cd ~/tools
