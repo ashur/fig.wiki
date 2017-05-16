@@ -16,6 +16,8 @@ Guides and support documentation for creating and deploying Fig profiles.
   * [[command|actions#command]]
   * [[defaults|actions#defaults]]
   * [[file|actions#file]]
+  * [[extend|actions#extend]]
+  * [[include|actions#include]]
 * [[Credits|credits]]
 
 ![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
