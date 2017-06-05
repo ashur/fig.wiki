@@ -12,6 +12,7 @@ Create, modify, replace, and delete files
 
 > \*These arguments support [[variable expansion|vars]]
 
+---
 
 ### create
 
@@ -39,6 +40,8 @@ FILE: create | hello world *****************************************************
 OK
 ```
 
+---
+
 ### delete
 
 Delete a file or folder.
@@ -56,6 +59,8 @@ Delete a file or folder.
 FILE: delete | application support *********************************************
 OK
 ```
+
+---
 
 ### replace
 
@@ -84,6 +89,8 @@ OK
 ```
 
 > 💡 Note that the `source` for replace actions does not include a path. During deployment, Fig automatically uses `~/.fig/<app>/assets/<profile>` as the base path.
+
+---
 
 ### replace_string
 
