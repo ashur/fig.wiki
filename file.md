@@ -4,11 +4,11 @@ Create, modify, replace, and delete files
 
 ## Arguments
 
-| Argument		| Required		| Values							|  Variables*	|
-| :--			| :-:			| :--								| :-:			|
-| name			| Yes			| ex., `Hello, world.`				| Yes			|
-| action		| Yes			| `create`, `replace`, or `delete`	| No			|
-| path			| Yes			| ex., `~/Desktop/hello.txt`		| Yes			|
+| Argument		| Required		| Values												|  Variables*	|
+| :--			| :-:			| :--													| :-:			|
+| name			| Yes			| ex., `Hello, world.`									| Yes			|
+| action		| Yes			| `create`, `delete`, `replace`, or `replace_string`	| No			|
+| path			| Yes			| ex., `~/Desktop/hello.txt`							| Yes			|
 
 > \*These arguments support [[variable expansion|vars]]
 
