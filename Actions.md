@@ -2,24 +2,25 @@ A [[profile|profiles]] is defined using a YAML-based configuration file containi
 
 | Action					| Description													|
 | :--						| :--															|
-| [[command|command]]	| Execute a raw shell command and print the output				|
-| [[defaults|defaults]]	| Read, write and delete macOS user defaults					|
-| [**extend**][extend]	| Perform another profile's actions, overriding its assets			|
+| [[command|command]]		| Execute a raw shell command and print the output				|
+| [[defaults|defaults]]		| Read, write and delete macOS user defaults					|
+| [[extend|extend]]			| Perform another profile's actions, overriding its assets		|
 | [**file**][file]		| Create, modify, replace, and delete files						|
 | [**include**][incl]	| Perform another profile's actions								|
 | [**vars**][vars]		| Define scalar key/value variables								|
 
-[extend]: #extend
 [file]: #file
 [incl]: #include
 [vars]: #vars
 
 All actions support optional output and error suppression:
 
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| ignore_errors	| No			| `true`						|
-| ignore_output	| No			| `true`						|
+| Argument		| Required		| Values		| Variables*	|
+| :--			| :-:			| :--			| :-:			|
+| ignore_errors	| No			| `true`		| No			|
+| ignore_output	| No			| `true`		| No			|
+
+> \*These arguments do not currently support [[variable expansion|vars]]
 
 
 ## file
@@ -126,58 +127,6 @@ File replacement is another common action: this is how you deploy assets.
 FILE: replace | preferences *****************************************************
 OK
 ```
-
-
-## Using Other Profiles
-
-Often, profiles will perform the same basic actions with slight variations or using different asset data. To avoid unnecessary repetition, Fig profiles can borrow behavior from other profiles in the same app.
-
-### extend
-
-`extend`-ing a profile will perform all the actions defined by the parent profile using the active profile's assets.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| extend		| Yes			| `<profile>`					|
-
-```
-- extend: base
-```
-
-For example, if the app `newton` has several profiles which replace:
-
-* `~/Library/Application Support/Newton`
-* `~/Library/Preferences/com.example.Newton.plist`
-
-they can be defined in one base profile:
-
-**upgrade-base.yml**
-```
-# Base profile for replacing Newton config files
----
-
-- name: application support
-  file:
-      replace: ~/Library/Preferences/com.example.Newton.plist
-      source: com.example.Newton.plist
-
-- name: preferences
-  file:
-      replace: ~/Library/Preferences/com.example.Newton.plist
-      source: com.example.Newton.plist
-```
-
-and automatically performed by using the `extend` action:
-
-**upgrade-1.yml**
-```
-# Replace config files to simulate upgrade from Newton 1
----
-
-- extend: upgrade-base
-```
-
-During deployment of `newton/upgrade-1`, Fig will perform the actions defined in `newton/upgrade-base` as though they were defined in `newton/upgrade-1`. This means that when Fig retrieves performs each `file` action, it will use `upgrade-1` assets instead of `upgrade-base`.
 
 ### include
 
