@@ -2,11 +2,16 @@
 
 Execute a raw command and print the output.
 
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| name			| Yes			| ex., `hello`					|
-| command		| Yes			| `<command> <args>`			|
+## Arguments
 
+| Argument		| Required		| Values						| Variables*|
+| :--			| :-:			| :--							| :-:		|
+| name			| Yes			| ex., `hello`					| Yes		|
+| command		| Yes			| `<command> <args>`			| Yes		|
+
+> \*These arguments support [[variable expansion|vars]]
+
+## Examples
 
 **Example Action**:
 ```
