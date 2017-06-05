@@ -4,5 +4,7 @@ __[[Table of Contents|Home#table-of-contents]]__<span data-toc-begin></span>
 * [[Profiles|profiles]]
 * [[Actions|actions]]
 	* [[command|command]]
-    * [[defaults|defaults]]
+	* [[defaults|defaults]]
+	* [[extend|extend]]
+    * [[include|include]]
 * [[Credits|credits]]
