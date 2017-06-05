@@ -5,12 +5,10 @@ A [[profile|profiles]] is defined using a YAML-based configuration file containi
 | [[command|command]]		| Execute a raw shell command and print the output				|
 | [[defaults|defaults]]		| Read, write and delete macOS user defaults					|
 | [[extend|extend]]			| Perform another profile's actions, overriding its assets		|
-| [**file**][file]		| Create, modify, replace, and delete files						|
+| [[file|file]]				| Create, modify, replace, and delete files						|
 | [[include|include]]		| Perform another profile's actions								|
 | [**vars**][vars]		| Define scalar key/value variables								|
 
-[file]: #file
-[incl]: #include
 [vars]: #vars
 
 All actions support optional output and error suppression:
@@ -22,108 +20,4 @@ All actions support optional output and error suppression:
 
 > \*These arguments do not currently support [[variable expansion|vars]]
 
-
-## file
-
-Create, replace or delete files.
-
-| Argument		| Required		| Values							|
-| :--			| :-:			| :--								|
-| name			| Yes			| ex., `Hello, world.`				|
-| action		| Yes			| `create`, `replace`, or `delete`	|
-| path			| Yes			| ex., `~/Desktop/hello.txt`		|
-
-### create
-
-Create a new file, either empty or with contents.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| contents		| No			| ex., `Hello, world.`			|
-
-**Example Action**:
-```
-- name: Hello, world.
-  file:
-      action: create
-      path: ~/Desktop/hello.txt
-      contents: Hello, world.
-```
-
-**Action Output**:
-```
-FILE: create | hello world *****************************************************
-OK
-```
-
-### delete
-
-Delete a file or folder.
-
-**Example Action**:
-```
-- name: application support
-  file:
-      action: delete
-      path: ~/Library/Application Support/Newton
-```
-
-**Action Output**:
-```
-FILE: delete | application support *********************************************
-OK
-```
-
-### replace
-
-Replace a file or folder.
-
-| Argument		| Required		| Values							|
-| :--			| :-:			| :--								|
-| source		| Yes			| ex., `com.example.Newton.plist`	|
-
-
-File replacement is another common action: this is how you deploy assets.
-
-**Example Action**:
-```
-- name: preferences
-  file:
-      action: replace
-      path: ~/Library/Preferences/com.example.Newton.plist
-      source: com.example.Newton.plist
-```
-
-**Action Output**:
-```
-FILE: replace | preferences *****************************************************
-OK
-```
-
-> 💡 Note that the `source` for replace actions does not include a path. During deployment, Fig automatically uses `~/.fig/<app>/assets/<profile>` as the base path.
-
-### replace_string
-
-Replace a string within a file
-
-| Argument		| Required		| Values							|
-| :--			| :-:			| :--								|
-| source		| Yes			| ex., `com.example.Newton.plist`	|
-
-
-File replacement is another common action: this is how you deploy assets.
-
-**Example Action**:
-```
-- name: preferences
-  file:
-      action: replace
-      path: ~/Library/Preferences/com.example.Newton.plist
-      source: com.example.Newton.plist
-```
-
-**Action Output**:
-```
-FILE: replace | preferences *****************************************************
-OK
-```
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
