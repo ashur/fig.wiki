@@ -6,7 +6,7 @@ A [[profile|profiles]] is defined using a YAML-based configuration file containi
 | [[defaults|defaults]]		| Read, write and delete macOS user defaults					|
 | [[extend|extend]]			| Perform another profile's actions, overriding its assets		|
 | [**file**][file]		| Create, modify, replace, and delete files						|
-| [**include**][incl]	| Perform another profile's actions								|
+| [[include|include]]		| Perform another profile's actions								|
 | [**vars**][vars]		| Define scalar key/value variables								|
 
 [file]: #file
@@ -127,27 +127,3 @@ File replacement is another common action: this is how you deploy assets.
 FILE: replace | preferences *****************************************************
 OK
 ```
-
-### include
-
-`include`-ing a profile will perform all the actions defined by the included profile. Unlike `extend`-ing a profile, `file` actions performed for the included profile use the original profile's assets.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| include		| Yes			| `<profile>`					|
-
-**Example: expired-demo.yml**
-```
-- include: base
-
-- name: Serial Number
-  defaults:
-        action: delete
-        domain: com.example.Newton
-        key: SerialNumber
-  ignore_errors: true
-```
-
-This `newton/expired-demo` profile performs all the actions in `newton/base` first, then an additional `defaults` action.
-
-![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
