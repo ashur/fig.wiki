@@ -53,3 +53,5 @@ and automatically inherited and performed by using the `extend` action:
 ```
 
 During deployment of `newton/upgrade-1`, Fig will perform the actions defined in `newton/upgrade-base` as though they were defined in `newton/upgrade-1`. This means that when Fig retrieves performs each `file` action, it will use `upgrade-1` assets instead of `upgrade-base`.
+
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)

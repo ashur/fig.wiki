@@ -28,3 +28,5 @@ Often, profiles will perform the same basic actions with slight variations or us
 ```
 
 This `newton/expired-demo` profile performs all the actions in `newton/base` first, then an additional `defaults` action.
+
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)

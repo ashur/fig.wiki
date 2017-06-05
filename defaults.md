@@ -77,3 +77,5 @@ Remove a specific defaults key, or the entire domain.
 DEFAULTS: delete | com.example.Newton SerialNumber *****************************
 OK
 ```
+
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)

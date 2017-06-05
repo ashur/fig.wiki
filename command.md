@@ -24,3 +24,5 @@ Execute a raw command and print the output.
 COMMAND: hello *****************************************************************
 hello!
 ```
+
+![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
