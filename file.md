@@ -84,6 +84,8 @@ OK
 
 ### replace_string
 
+> ✨ **New** in v0.4.1
+
 Replace a string within a file
 
 | Argument		| Required		| Values							|
