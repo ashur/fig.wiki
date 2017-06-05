@@ -109,7 +109,7 @@ Replace all occurrences of a string within a file
 **Example Action**:
 ```
 - vars:
-	file_path: ~/Desktop/hello.txt
+      file_path: ~/Desktop/hello.txt
 
 - name: hello, world
   file:
