@@ -152,11 +152,11 @@ hello, my friend.
 
 **Action Output**:
 ```
+FILE: replace_string | replace "my <word>" with "<word> of mine" ***************
+OK
+
 COMMAND: cat contents again ****************************************************
 hello, friend of mine.
-
-FILE: delete | delete file *****************************************************
-OK
 ```
 
 ![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
