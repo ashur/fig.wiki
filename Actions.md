@@ -1,14 +1,18 @@
 A [[profile|profiles]] is defined using a YAML-based configuration file containing a series of **actions**. Supported actions are:
 
-| Action				| Description											|
-| :--					| :--													|
-| [**command**][cmd]	| Execute a raw shell command and print the output		|
-| [**defaults**][def]	| Read, write and delete macOS user defaults			|
-| [**file**][file]		| Create, replace or delete files						|
+| Action					| Description													|
+| :--						| :--															|
+| [[**command**|command]]	| Execute a raw shell command and print the output				|
+| [[**defaults**|defaults]]	| Read, write and delete macOS user defaults					|
+| [**extend**][extend]	| Perform another profile's actions, overriding its assets			|
+| [**file**][file]		| Create, modify, replace, and delete files						|
+| [**include**][incl]	| Perform another profile's actions								|
+| [**vars**][vars]		| Define scalar key/value variables								|
 
-[cmd]: #command
-[def]: #defaults
+[extend]: #extend
 [file]: #file
+[incl]: #include
+[vars]: #vars
 
 All actions support optional output and error suppression:
 
@@ -16,112 +20,6 @@ All actions support optional output and error suppression:
 | :--			| :-:			| :--							|
 | ignore_errors	| No			| `true`						|
 | ignore_output	| No			| `true`						|
-
-
-## command
-
-Execute a raw command and print the output.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| name			| Yes			| ex., `hello`					|
-| command		| Yes			| `<command> <args>`			|
-
-
-**Example Action**:
-```
-- name: hello
-  command: echo 'hello!'
-```
-
-**Action Output**:
-```
-COMMAND: hello *****************************************************************
-hello!
-```
-
-## defaults
-
-Read, write and delete macOS user defaults
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| name			| Yes			| ex., `serial number`			|
-| action		| Yes			| `read`, `write`, or `delete`	|
-
-### read
-
-Read a specific defaults key, or the entire domain.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| domain		| Yes			| ex., `com.example.Newton`		|
-| key			| No			| ex., `HasLaunchedBefore`		|
-
-**Example Action**:
-```
-- name: serial number
-  defaults:
-      action: read
-      domain: com.example.Newton
-      key: SerialNumber
-```
-
-**Action Output**:
-```
-DEFAULTS: read | com.example.Newton SerialNumber *******************************
-123-456-789
-```
-
-### write
-
-Write `value` as the value for `key` in `domain`.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| domain		| Yes			| ex., `com.example.Newton`		|
-| key			| Yes			| ex., `HasLaunchedBefore`		|
-| value			| Yes			| ex., `-bool TRUE`				|
-
-**Example Action**:
-```
-- name: serial number
-  defaults:
-      action: write
-      domain: com.example.Newton
-      key: SerialNumber
-      value: ABCD-EFGH-IJKL-MNOP
-```
-
-**Action Output**:
-```
-DEFAULTS: write | com.example.Newton SerialNumber ******************************
-ABCD-EFGH-IJKL-MNOP
-```
-
-### delete
-
-Remove a specific defaults key, or the entire domain.
-
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| domain		| Yes			| ex., `com.example.Newton`		|
-| key			| No			| ex., `HasLaunchedBefore`		|
-
-**Example Action**:
-```
-- name: update
-  defaults:
-      action: delete
-      domain: com.example.Newton
-      key: SerialNumber
-```
-
-**Action Output**:
-```
-DEFAULTS: delete | com.example.Newton SerialNumber *****************************
-OK
-```
 
 
 ## file
@@ -157,6 +55,24 @@ FILE: create | hello world *****************************************************
 OK
 ```
 
+### delete
+
+Delete a file or folder.
+
+**Example Action**:
+```
+- name: application support
+  file:
+      action: delete
+      path: ~/Library/Application Support/Newton
+```
+
+**Action Output**:
+```
+FILE: delete | application support *********************************************
+OK
+```
+
 ### replace
 
 Replace a file or folder.
@@ -185,23 +101,32 @@ OK
 
 > 💡 Note that the `source` for replace actions does not include a path. During deployment, Fig automatically uses `~/.fig/<app>/assets/<profile>` as the base path.
 
-### delete
+### replace_string
 
-Delete a file or folder.
+Replace a string within a file
+
+| Argument		| Required		| Values							|
+| :--			| :-:			| :--								|
+| source		| Yes			| ex., `com.example.Newton.plist`	|
+
+
+File replacement is another common action: this is how you deploy assets.
 
 **Example Action**:
 ```
-- name: application support
+- name: preferences
   file:
-      action: delete
-      path: ~/Library/Application Support/Newton
+      action: replace
+      path: ~/Library/Preferences/com.example.Newton.plist
+      source: com.example.Newton.plist
 ```
 
 **Action Output**:
 ```
-FILE: delete | application support *********************************************
+FILE: replace | preferences *****************************************************
 OK
 ```
+
 
 ## Using Other Profiles
 
