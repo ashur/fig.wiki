@@ -41,6 +41,8 @@ Write `value` as the value for `key` in `domain`.
 | :--			| :-:			| :--							| :-:			|
 | value			| Yes			| ex., `-bool TRUE`				| Yes			|
 
+> \*This argument supports [[variable expansion|vars]]
+
 **Example Action**:
 ```
 - name: serial number
