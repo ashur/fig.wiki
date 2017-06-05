@@ -16,6 +16,9 @@ Often, profiles will perform the same basic actions with slight variations or us
 - extend: base
 ```
 
+
+## Example
+
 For example, if the app `newton` has several profiles which replace the same files and folders:
 
 * `~/Library/Application Support/Newton`
