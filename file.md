@@ -17,9 +17,12 @@ Create, modify, replace, and delete files
 
 Create a new file, either empty or with contents.
 
-| Argument		| Required		| Values						|
-| :--			| :-:			| :--							|
-| contents		| No			| ex., `Hello, world.`			|
+| Argument		| Required		| Values						| Variables*	|
+| :--			| :-:			| :--							| :-:		 	|
+| contents		| No			| ex., `Hello, world.`			| Yes			|
+
+> \*This argument supports [[variable expansion|vars]]
+
 
 **Example Action**:
 ```
@@ -88,25 +91,71 @@ OK
 
 Replace a string within a file
 
-| Argument		| Required		| Values							|
-| :--			| :-:			| :--								|
-| source		| Yes			| ex., `com.example.Newton.plist`	|
+| Argument		| Required		| Values							| Variables*	|
+| :--			| :-:			| :--								| :-:			|
+| string		| Yes			| `string.old`, `string.new`		| _N/A_			|
+| old			| Yes			| ex., `world`, `([a-z]+)`			| Yes			|
+| new			| Yes			| ex., `Dolly`, `new \1`			| Yes			|
 
-
-File replacement is another common action: this is how you deploy assets.
+> \*These arguments support [[variable expansion|vars]]
 
 **Example Action**:
 ```
-- name: preferences
+- vars:
+	file_path: ~/Desktop/hello.txt
+
+- name: hello, world
   file:
-      action: replace
-      path: ~/Library/Preferences/com.example.Newton.plist
-      source: com.example.Newton.plist
+      action: create
+      path: "{{ file_path }}"
+      contents: "hello, world."
+
+- name: replace "world" with "my friend"
+  file:
+      action: replace_string
+      path: "{{ file_path }}"
+      string:
+          old: "world"
+          new: "my friend"
+
+- name: cat contents
+  command: cat {{ file_path }}
+
 ```
 
 **Action Output**:
 ```
-FILE: replace | preferences *****************************************************
+FILE: replace_string | replace "world" with "my friend" ************************
+OK
+
+COMMAND: cat contents **********************************************************
+hello, my friend.
+```
+
+#### Regular Expressions
+
+`string.old` and `string.new` support regular expressions and back references
+
+**Example Action**:
+```
+- name: 'replace "my <word>" with "<word> of mine"'
+  file:
+      action: replace_string
+      path: "{{ file_path }}"
+      string:
+          old: "my (\w+)"
+          new: "\1 of mine"
+
+- name: cat contents again
+  command: cat {{ file_path }}
+```
+
+**Action Output**:
+```
+COMMAND: cat contents again ****************************************************
+hello, friend of mine.
+
+FILE: delete | delete file *****************************************************
 OK
 ```
 
