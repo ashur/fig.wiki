@@ -2,8 +2,8 @@ A [[profile|profiles]] is defined using a YAML-based configuration file containi
 
 | Action					| Description													|
 | :--						| :--															|
-| [[**command**|command]]	| Execute a raw shell command and print the output				|
-| [[**defaults**|defaults]]	| Read, write and delete macOS user defaults					|
+| [[command|command]]	| Execute a raw shell command and print the output				|
+| [[defaults|defaults]]	| Read, write and delete macOS user defaults					|
 | [**extend**][extend]	| Perform another profile's actions, overriding its assets			|
 | [**file**][file]		| Create, modify, replace, and delete files						|
 | [**include**][incl]	| Perform another profile's actions								|
