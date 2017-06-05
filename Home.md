@@ -13,11 +13,12 @@ Guides and support documentation for creating and deploying Fig profiles.
   * [[Defining Assets|profiles#defining-profile-assets]]
   * [[Deploying|profiles#deploying-profiles]]
 * [[Actions|actions]]
-  * [[command|actions#command]]
-  * [[defaults|actions#defaults]]
-  * [[file|actions#file]]
-  * [[extend|actions#extend]]
-  * [[include|actions#include]]
+  * [[command|command]]
+  * [[defaults|defaults]]
+  * [[extend|extend]]
+  * [[file|file]]
+  * [[include|include]]
+  * [[vars|vars]]
 * [[Credits|credits]]
 
 ![Fig](http://pug.sh.s3.amazonaws.com/fig-wiki.png)
