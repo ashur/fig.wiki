@@ -13,6 +13,7 @@ Read, write and delete macOS user defaults
 
 > \*These arguments support [[variable expansion|vars]]
 
+---
 
 ### read
 
@@ -32,6 +33,8 @@ Read a specific defaults key, or the entire domain.
 DEFAULTS: read | com.example.Newton SerialNumber *******************************
 123-456-789
 ```
+
+---
 
 ### write
 
@@ -58,6 +61,8 @@ Write `value` as the value for `key` in `domain`.
 DEFAULTS: write | com.example.Newton SerialNumber ******************************
 ABCD-EFGH-IJKL-MNOP
 ```
+
+---
 
 ### delete
 
