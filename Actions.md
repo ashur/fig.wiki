@@ -7,9 +7,7 @@ A [[profile|profiles]] is defined using a YAML-based configuration file containi
 | [[extend|extend]]			| Perform another profile's actions, overriding its assets		|
 | [[file|file]]				| Create, modify, replace, and delete files						|
 | [[include|include]]		| Perform another profile's actions								|
-| [**vars**][vars]		| Define scalar key/value variables								|
-
-[vars]: #vars
+| [[vars|vars]]				| Define scalar key/value variables, made available to actions	|
 
 All actions support optional output and error suppression:
 
