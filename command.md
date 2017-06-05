@@ -4,10 +4,10 @@ Execute a raw command and print the output.
 
 ## Arguments
 
-| Argument		| Required		| Values						| Variables*|
-| :--			| :-:			| :--							| :-:		|
-| name			| Yes			| ex., `hello`					| Yes		|
-| command		| Yes			| `<command> <args>`			| Yes		|
+| Argument		| Required		| Values						| Variables*	|
+| :--			| :-:			| :--							| :-:			|
+| name			| Yes			| ex., `hello`					| Yes			|
+| command		| Yes			| `<command> <args>`			| Yes			|
 
 > \*These arguments support [[variable expansion|vars]]
 
