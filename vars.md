@@ -2,9 +2,9 @@
 
 Fig supports simple variable definition via `key: value` pairs on the `vars` YAML mapping:
 
-```
+```yaml
 - vars:
-	foo: bar
+    foo: bar
 ```
 
 Variables are currently limited to scalar values, including "boolean-ish" strings:
