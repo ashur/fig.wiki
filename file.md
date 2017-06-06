@@ -12,7 +12,8 @@ Create, modify, replace, and delete files
 
 > \*These arguments support [[variable expansion|vars]]
 
----
+
+## Actions
 
 ### create
 

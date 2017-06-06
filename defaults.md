@@ -13,7 +13,8 @@ Read, write and delete macOS user defaults
 
 > \*These arguments support [[variable expansion|vars]]
 
----
+
+## Actions
 
 ### read
 
