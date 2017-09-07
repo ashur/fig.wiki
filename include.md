@@ -8,7 +8,7 @@ Often, profiles will perform the same basic actions with slight variations or us
 
 | Argument		| Required		| Values			| Variables*	|
 | :--			| :-:			| :--				| :-:			|
-| extend		| Yes			| `<profile>`		| No			|
+| include		| Yes			| `<profile>`		| No			|
 
 > \*`include` does not support [[variable expansion|vars]]
 
